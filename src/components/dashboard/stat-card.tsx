@@ -10,13 +10,13 @@ export function StatCard({
   helper: string;
 }) {
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-sm font-medium text-zinc-500">{label}</CardTitle>
+    <Card className="rounded-[24px] border-zinc-200/90">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">{label}</CardTitle>
       </CardHeader>
-      <CardContent>
-        <p className="text-3xl font-semibold text-zinc-950">{value}</p>
-        <p className="mt-2 text-sm text-zinc-500">{helper}</p>
+      <CardContent className="pt-0">
+        <p className="text-[2rem] font-semibold leading-none text-zinc-950">{value}</p>
+        <p className="mt-2 text-sm leading-5 text-zinc-500">{helper}</p>
       </CardContent>
     </Card>
   );

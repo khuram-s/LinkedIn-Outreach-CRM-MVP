@@ -11,14 +11,21 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { timelineChannels, timelineEntryTypes } from "@/lib/constants";
 
+function getDefaultEventDateValue() {
+  const now = new Date();
+  const timezoneOffsetMs = now.getTimezoneOffset() * 60 * 1000;
+
+  return new Date(now.getTime() - timezoneOffsetMs).toISOString().slice(0, 16);
+}
+
 export function TimelineForm({ prospectId }: { prospectId: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [isPending, startTransition] = useTransition();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Add timeline entry</CardTitle>
+    <Card className="rounded-[26px] border-zinc-200/90">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base">Add timeline entry</CardTitle>
         <CardDescription>Keep the outreach history current without leaving the page.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -31,6 +38,10 @@ export function TimelineForm({ prospectId }: { prospectId: string }) {
                 await addTimelineEntry(formData);
                 toast.success("Timeline entry added.");
                 formRef.current?.reset();
+                const eventDateInput = formRef.current?.elements.namedItem("event_date");
+                if (eventDateInput instanceof HTMLInputElement) {
+                  eventDateInput.value = getDefaultEventDateValue();
+                }
               } catch (error) {
                 toast.error(error instanceof Error ? error.message : "Unable to add timeline entry.");
               }
@@ -54,7 +65,7 @@ export function TimelineForm({ prospectId }: { prospectId: string }) {
               ))}
             </Select>
           </div>
-          <Input name="event_date" type="datetime-local" />
+          <Input name="event_date" type="datetime-local" defaultValue={getDefaultEventDateValue()} required />
           <Textarea name="content" placeholder="What happened? Copy the reply, note the context, capture the commitment." />
           <Button type="submit" disabled={isPending}>
             {isPending ? "Saving..." : "Add entry"}

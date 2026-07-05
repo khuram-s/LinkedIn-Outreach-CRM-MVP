@@ -54,8 +54,8 @@ export function DashboardFollowUpActions({
   }
 
   return (
-    <div className="grid gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-3">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid gap-3 rounded-[20px] border border-zinc-200 bg-zinc-50/80 p-3">
+      <div className="grid gap-3 lg:grid-cols-[160px_minmax(0,1fr)]">
         <Input
           type="date"
           aria-label={`Reschedule next follow-up for ${prospectName}`}

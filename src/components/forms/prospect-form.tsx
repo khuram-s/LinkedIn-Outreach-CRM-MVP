@@ -67,9 +67,9 @@ export function ProspectForm({ prospect, accounts }: ProspectFormProps) {
   });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{prospect ? "Edit prospect" : "New prospect"}</CardTitle>
+    <Card className="rounded-[26px] border-zinc-200/90">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base">{prospect ? "Edit prospect" : "New prospect"}</CardTitle>
         <CardDescription>Capture enough context to know exactly what to do next.</CardDescription>
       </CardHeader>
       <CardContent>

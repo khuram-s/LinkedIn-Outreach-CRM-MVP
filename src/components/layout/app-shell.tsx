@@ -1,16 +1,16 @@
-import Link from "next/link";
-import { BarChart3, House, Import, LogOut, Settings, Users } from "lucide-react";
+import { LogOut } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { logout } from "@/app/actions";
+import { NavLink } from "@/components/layout/nav-link";
 
 const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: House },
-  { href: "/prospects", label: "Prospects", icon: Users },
-  { href: "/import", label: "Import", icon: Import },
-  { href: "/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { href: "/prospects", label: "Prospects", icon: "prospects" },
+  { href: "/import", label: "Import", icon: "import" },
+  { href: "/analytics", label: "Analytics", icon: "analytics" },
+  { href: "/settings", label: "Settings", icon: "settings" },
+] as const;
 
 export function AppShell({
   children,
@@ -33,35 +33,25 @@ export function AppShell({
         </form>
       </header>
 
-      <div className="mx-auto flex min-h-screen max-w-7xl gap-6 px-4 py-6 lg:px-6">
-        <aside className="hidden w-72 shrink-0 rounded-3xl border border-zinc-200 bg-white/90 p-5 shadow-sm backdrop-blur lg:flex lg:flex-col">
+      <div className="mx-auto flex min-h-screen max-w-[1440px] gap-5 px-4 py-5 lg:px-6">
+        <aside className="hidden w-72 shrink-0 rounded-[28px] border border-zinc-200/80 bg-white/92 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur lg:flex lg:flex-col">
           <div className="mb-8">
             <p className="text-xs uppercase tracking-[0.25em] text-emerald-600">LinkedIn CRM</p>
-            <h1 className="mt-2 text-2xl font-semibold text-zinc-950">Daily command center</h1>
-            <p className="mt-2 text-sm text-zinc-500">
-              Focus on follow-ups, replies, and warm prospects without the spreadsheet drift.
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">Daily command center</h1>
+            <p className="mt-2 text-sm leading-6 text-zinc-500">
+              Clear today&apos;s queue, recover overdue follow-ups, and move warm conversations forward.
             </p>
           </div>
 
           <nav className="space-y-1">
             {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              );
+              return <NavLink key={item.href} {...item} />;
             })}
           </nav>
 
-          <div className="mt-auto rounded-2xl bg-zinc-50 p-4">
+          <div className="mt-auto rounded-3xl border border-emerald-100 bg-[linear-gradient(180deg,_#f4fbf7_0%,_#ffffff_100%)] p-4">
             <p className="text-sm font-medium text-zinc-900">{fullName ?? "Your workspace"}</p>
-            <p className="mt-1 text-xs text-zinc-500">Manual-first outreach ops with Supabase Auth.</p>
+            <p className="mt-1 text-xs leading-5 text-zinc-500">Manual-first outreach ops with clearer priorities and cleaner follow-through.</p>
             <form action={logout} className="mt-4">
               <Button type="submit" variant="outline" className="w-full">
                 Log out
@@ -74,19 +64,9 @@ export function AppShell({
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-zinc-200 bg-white px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 shadow-[0_-4px_16px_rgba(0,0,0,0.05)] lg:hidden">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-w-0 flex-col items-center gap-1 px-1 py-2 text-[10px] font-medium text-zinc-600 hover:text-emerald-700"
-            >
-              <Icon className="size-5" aria-hidden="true" />
-              <span className="max-w-full truncate">{item.label}</span>
-            </Link>
-          );
-        })}
+        {navItems.map((item) => (
+          <NavLink key={item.href} {...item} mobile />
+        ))}
       </nav>
     </div>
   );

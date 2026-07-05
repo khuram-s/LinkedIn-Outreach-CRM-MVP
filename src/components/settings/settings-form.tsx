@@ -13,9 +13,9 @@ export function SettingsForm({
   defaultAccountUrl?: string | null;
 }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Workspace settings</CardTitle>
+    <Card className="rounded-[26px] border-zinc-200/90">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base">Workspace settings</CardTitle>
         <CardDescription>Set your display name and the default LinkedIn sending profile for new prospects.</CardDescription>
       </CardHeader>
       <CardContent>
